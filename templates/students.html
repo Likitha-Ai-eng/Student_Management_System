@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Student Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>View Student Records</h1>
+
+    <h2>Search Student</h2>
+
+    <form action="/records" method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Enter Student ID or Name"
+            value="{{ search }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="/records">View All</a>
+
+    </form>
+
+    <h2>Student Details</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>College Name</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>{{ student[5] }}</td>
+            <td>{{ student[6] }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">No Student Records Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Registration</a>
+
+</body>
+</html>

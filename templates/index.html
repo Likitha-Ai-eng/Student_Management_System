@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Registration</h1>
+
+    {% if request.args.get('error') == 'duplicate' %}
+        <p style="color: red; text-align: center;">
+            This Student ID is already registered!
+            Please enter a different ID.
+        </p>
+    {% endif %}
+
+    <form action="/add" method="POST">
+
+        <input
+            type="text"
+            name="student_id"
+            placeholder="Student ID / Roll Number"
+            required
+        >
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Student Name"
+            required
+        >
+
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Date of Birth:</label>
+
+        <input
+            type="date"
+            name="dob"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            type="text"
+            name="course"
+            placeholder="Course"
+            required
+        >
+
+        <input
+            type="text"
+            name="college_name"
+            placeholder="College Name"
+            required
+        >
+
+        <button type="submit">Register Student</button>
+
+    </form>
+
+</body>
+</html>
